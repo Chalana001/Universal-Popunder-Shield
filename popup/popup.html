@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!--
+  popup/popup.html  — PHASE 7
+  Full popup UI: master + developer toggles, per-site whitelist control,
+  live session + lifetime block statistics, per-feature toggles, and a
+  whitelist manager. All state is read from / written to the background
+  service worker (which owns chrome.storage). No inline scripts (MV3 CSP).
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal Popunder Shield</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="ups-header">
+    <span class="ups-logo" aria-hidden="true">&#128737;</span>
+    <div class="ups-title">
+      <h1>Popunder Shield</h1>
+      <span id="ups-host" class="ups-host">&mdash;</span>
+    </div>
+    <span id="ups-badge" class="ups-badge ups-badge--on">ON</span>
+  </header>
+
+  <!-- Master + developer toggles -->
+  <section class="ups-status">
+    <div class="ups-row">
+      <div class="ups-row-label">
+        <span>Protection</span>
+        <small>Master on/off switch</small>
+      </div>
+      <label class="ups-switch">
+        <input type="checkbox" id="ups-enabled" />
+        <span class="ups-slider"></span>
+      </label>
+    </div>
+    <div class="ups-row">
+      <div class="ups-row-label">
+        <span>Whitelist this site</span>
+        <small id="ups-wl-hint">Disable protection here</small>
+      </div>
+      <label class="ups-switch">
+        <input type="checkbox" id="ups-wl-toggle" />
+        <span class="ups-slider ups-slider--warn"></span>
+      </label>
+    </div>
+    <div class="ups-row">
+      <div class="ups-row-label">
+        <span>Developer mode</span>
+        <small>Verbose console logging</small>
+      </div>
+      <label class="ups-switch">
+        <input type="checkbox" id="ups-dev" />
+        <span class="ups-slider"></span>
+      </label>
+    </div>
+  </section>
+
+  <!-- Statistics -->
+  <section class="ups-section">
+    <div class="ups-section-head">
+      <h2>Blocked</h2>
+      <div class="ups-scope" role="tablist">
+        <button id="tab-session" class="ups-scope-btn is-active" data-scope="session" type="button">This tab</button>
+        <button id="tab-lifetime" class="ups-scope-btn" data-scope="lifetime" type="button">Lifetime</button>
+      </div>
+    </div>
+    <div class="ups-total"><span id="c-total">0</span><small>total blocked</small></div>
+    <div class="ups-counts">
+      <div class="ups-stat"><span id="c-popup">0</span><small>Popups</small></div>
+      <div class="ups-stat"><span id="c-redirect">0</span><small>Redirects</small></div>
+      <div class="ups-stat"><span id="c-clickunder">0</span><small>Clickunders</small></div>
+      <div class="ups-stat"><span id="c-script">0</span><small>Scripts</small></div>
+      <div class="ups-stat"><span id="c-iframe">0</span><small>Iframes</small></div>
+      <div class="ups-stat"><span id="c-navigation">0</span><small>Navigation</small></div>
+      <div class="ups-stat"><span id="c-network">0</span><small>Network</small></div>
+      <div class="ups-stat ups-stat--reset">
+        <button id="ups-reset" type="button" title="Reset counters">Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Per-feature toggles -->
+  <section class="ups-section">
+    <div class="ups-section-head">
+      <h2>Protection modules</h2>
+    </div>
+    <div class="ups-features" id="ups-features">
+      <label class="ups-feature"><input type="checkbox" data-feature="popup" /><span>Popup blocker</span></label>
+      <label class="ups-feature"><input type="checkbox" data-feature="redirect" /><span>Redirect engine</span></label>
+      <label class="ups-feature"><input type="checkbox" data-feature="click" /><span>Click protection</span></label>
+      <label class="ups-feature"><input type="checkbox" data-feature="mutation" /><span>Mutation guard</span></label>
+      <label class="ups-feature"><input type="checkbox" data-feature="navigation" /><span>Navigation guard</span></label>
+      <label class="ups-feature"><input type="checkbox" data-feature="network" /><span>Network guard</span></label>
+    </div>
+  </section>
+
+  <!-- Whitelist manager -->
+  <section class="ups-section">
+    <div class="ups-section-head">
+      <h2>Whitelisted sites</h2>
+      <span id="ups-wl-count" class="ups-pill">0</span>
+    </div>
+    <div class="ups-wl-add">
+      <input type="text" id="ups-wl-input" placeholder="example.com" spellcheck="false" autocomplete="off" />
+      <button id="ups-wl-add-btn" type="button">Add</button>
+    </div>
+    <ul id="ups-wl-list" class="ups-wl-list"></ul>
+    <p id="ups-wl-empty" class="ups-empty">No sites whitelisted.</p>
+  </section>
+
+  <footer class="ups-footer">
+    <span class="ups-brand">Universal Popunder Shield</span>
+    <span id="ups-version" class="ups-version"></span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

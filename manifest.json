@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Universal Popunder Shield",
+  "version": "1.0.0",
+  "description": "Blocks popups, popunders, clickunders, delayed redirects, and dynamically injected ad scripts without disabling site JavaScript.",
+  "author": "Universal Popunder Shield",
+  "minimum_chrome_version": "102",
+
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "webNavigation"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "inject.js",
+        "utils.js",
+        "popupBlocker.js",
+        "redirectEngine.js",
+        "clickProtection.js",
+        "mutationGuard.js",
+        "navigationGuard.js",
+        "networkGuard.js"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  "action": {
+    "default_title": "Universal Popunder Shield",
+    "default_popup": "popup/popup.html"
+  }
+}

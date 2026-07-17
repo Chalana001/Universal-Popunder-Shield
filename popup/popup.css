@@ -1,0 +1,207 @@
+/*
+ * popup/popup.css  — PHASE 7
+ * Full modern dark theme for the Universal Popunder Shield popup.
+ */
+
+:root {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --panel-2: #273449;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --faint: #64748b;
+  --accent: #7c3aed;
+  --accent-2: #a78bfa;
+  --danger: #dc2626;
+  --danger-2: #f87171;
+  --ok: #16a34a;
+  --warn: #d97706;
+  --border: #334155;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 340px;
+  max-height: 600px;
+  overflow-y: auto;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 14px;
+  font-size: 13px;
+}
+
+/* Scrollbar */
+body::-webkit-scrollbar { width: 8px; }
+body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* ---------- Header ---------- */
+.ups-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ups-logo { font-size: 22px; line-height: 1; }
+.ups-title { flex: 1; min-width: 0; }
+.ups-title h1 { font-size: 15px; font-weight: 700; letter-spacing: .2px; }
+.ups-host {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ups-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  letter-spacing: .5px;
+}
+.ups-badge--on { background: rgba(22,163,74,.18); color: #4ade80; }
+.ups-badge--off { background: rgba(220,38,38,.18); color: var(--danger-2); }
+.ups-badge--wl { background: rgba(217,119,6,.18); color: #fbbf24; }
+
+/* ---------- Cards / sections ---------- */
+.ups-status,
+.ups-section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.ups-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.ups-section-head h2 {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: var(--muted);
+}
+
+/* ---------- Rows + toggles ---------- */
+.ups-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+.ups-row + .ups-row { border-top: 1px solid var(--border); }
+.ups-row-label span { display: block; font-size: 13px; font-weight: 600; }
+.ups-row-label small { display: block; font-size: 11px; color: var(--faint); margin-top: 1px; }
+
+.ups-switch { position: relative; display: inline-block; width: 42px; height: 24px; flex: none; }
+.ups-switch input { opacity: 0; width: 0; height: 0; }
+.ups-slider {
+  position: absolute; cursor: pointer; inset: 0;
+  background: #475569; border-radius: 999px; transition: .2s;
+}
+.ups-slider::before {
+  content: ""; position: absolute; height: 18px; width: 18px;
+  left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: .2s;
+}
+.ups-switch input:checked + .ups-slider { background: var(--ok); }
+.ups-switch input:checked + .ups-slider--warn { background: var(--warn); }
+.ups-switch input:checked + .ups-slider::before { transform: translateX(18px); }
+.ups-switch input:focus-visible + .ups-slider { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+
+/* ---------- Stats ---------- */
+.ups-scope { display: flex; gap: 4px; background: var(--bg); border-radius: 8px; padding: 3px; }
+.ups-scope-btn {
+  border: none; background: transparent; color: var(--muted);
+  font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 6px;
+  cursor: pointer; transition: .15s;
+}
+.ups-scope-btn.is-active { background: var(--accent); color: #fff; }
+
+.ups-total { text-align: center; padding: 6px 0 12px; }
+.ups-total span { display: block; font-size: 34px; font-weight: 800; color: var(--danger-2); line-height: 1; }
+.ups-total small { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
+
+.ups-counts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.ups-stat {
+  background: var(--panel-2);
+  border-radius: 9px;
+  padding: 8px 4px;
+  text-align: center;
+}
+.ups-stat span { display: block; font-size: 18px; font-weight: 700; color: var(--text); }
+.ups-stat small { color: var(--muted); font-size: 10px; }
+.ups-stat--reset { display: flex; align-items: center; justify-content: center; background: transparent; }
+.ups-stat--reset button {
+  width: 100%; height: 100%; border: 1px dashed var(--border); background: transparent;
+  color: var(--muted); border-radius: 9px; font-size: 11px; font-weight: 600; cursor: pointer;
+  transition: .15s;
+}
+.ups-stat--reset button:hover { border-color: var(--danger); color: var(--danger-2); }
+
+/* ---------- Feature toggles ---------- */
+.ups-features { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ups-feature {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--panel-2); border-radius: 8px; padding: 8px 10px;
+  cursor: pointer; font-size: 12px; font-weight: 600; user-select: none;
+}
+.ups-feature input {
+  appearance: none; -webkit-appearance: none;
+  width: 16px; height: 16px; flex: none; border-radius: 4px;
+  border: 1.5px solid var(--faint); background: transparent; cursor: pointer; position: relative;
+}
+.ups-feature input:checked { background: var(--accent); border-color: var(--accent); }
+.ups-feature input:checked::after {
+  content: ""; position: absolute; left: 4px; top: 1px;
+  width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.ups-feature:has(input:disabled) { opacity: .45; cursor: not-allowed; }
+
+/* ---------- Whitelist ---------- */
+.ups-pill {
+  background: var(--accent); color: #fff; font-size: 11px; font-weight: 700;
+  min-width: 20px; text-align: center; padding: 1px 7px; border-radius: 999px;
+}
+.ups-wl-add { display: flex; gap: 6px; margin-bottom: 8px; }
+.ups-wl-add input {
+  flex: 1; min-width: 0; background: var(--bg); border: 1px solid var(--border);
+  color: var(--text); border-radius: 8px; padding: 7px 10px; font-size: 12px; outline: none;
+}
+.ups-wl-add input:focus { border-color: var(--accent); }
+.ups-wl-add button {
+  background: var(--accent); color: #fff; border: none; border-radius: 8px;
+  padding: 7px 14px; font-size: 12px; font-weight: 700; cursor: pointer; transition: .15s;
+}
+.ups-wl-add button:hover { background: #6d28d9; }
+
+.ups-wl-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.ups-wl-item {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--panel-2); border-radius: 8px; padding: 7px 10px; font-size: 12px;
+}
+.ups-wl-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ups-wl-item button {
+  background: transparent; border: none; color: var(--danger-2);
+  font-size: 16px; line-height: 1; cursor: pointer; padding: 0 2px; flex: none;
+}
+.ups-wl-item button:hover { color: #fff; }
+.ups-empty { color: var(--faint); font-size: 12px; text-align: center; padding: 6px 0; }
+
+/* ---------- Footer ---------- */
+.ups-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 11px; color: var(--faint); padding-top: 2px;
+}
+.ups-brand { font-weight: 600; }
